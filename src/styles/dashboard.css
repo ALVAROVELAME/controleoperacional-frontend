@@ -463,3 +463,33 @@ textarea.dash-input { min-height: 84px; resize: vertical; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) {
   .dash *, .dash *::before, .dash *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.dash-logout-modal { margin: auto; max-width: 400px; width: calc(100% - 40px); color: var(--ink); }
+.dash-logout-modal::backdrop { background: rgba(15, 23, 42, .55); backdrop-filter: blur(4px); }
+.dash-logout-modal .dash-modal-title { text-align: center; }
+
+.dash-logout-modal {
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 28px 80px -20px rgba(15, 23, 42, .45);
+}
+.dash-logout-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  border-radius: 19px;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 15%, transparent);
+}
+.dash-logout-modal .dash-modal-title { margin-bottom: 8px; font-size: 20px; }
+.dash-logout-modal .dash-modal-desc { margin: 0 auto; max-width: 280px; color: var(--muted); line-height: 1.6; }
+.dash-logout-modal .dash-modal-actions { display: flex; gap: 10px; margin-top: 26px; }
+.dash-logout-modal .dash-modal-actions .dash-btn { flex: 1; min-height: 44px; justify-content: center; border-radius: 11px; }
+@media (max-width: 480px) {
+  .dash-logout-modal { padding: 26px 22px; }
+  .dash-logout-modal .dash-modal-actions > * { flex: 1; }
+}
