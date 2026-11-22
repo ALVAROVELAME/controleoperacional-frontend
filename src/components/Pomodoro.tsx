@@ -138,6 +138,14 @@ export function Pomodoro({ pomodoro: p, tarefas = [], tarefaId = null, onTarefaC
         </button>
       </div>
 
+      <div className="pomo-alertas">
+        <button type="button" className="pomo-btn pomo-alertas-btn" onClick={() => void p.ativarAlertas()}>
+          <span aria-hidden="true">🔔</span> Ativar som e notificações
+        </button>
+        <p>Ouça uma amostra e permita as notificações para receber avisos ao fim de cada etapa.</p>
+        {p.avisoPermissoes && <p role="status">{p.avisoPermissoes}</p>}
+      </div>
+
       {onTarefaChange && (
         <label className="pomo-field">
           Tarefa em foco

@@ -163,25 +163,38 @@ function proximo(e: Estado, cfg: Config): Estado {
   return { modo, ciclo, restanteMs: duracaoMs(modo, cfg), endsAt: null };
 }
 
-function tocarSom() {
+function criarContextoAudio(): AudioContext | null {
   try {
     const Ctx =
       window.AudioContext ??
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx();
-    [0, 0.25].forEach((atraso) => {
+    return Ctx ? new Ctx() : null;
+  } catch {
+    return null;
+  }
+}
+
+function tocarSom(ctx: AudioContext | null) {
+  if (!ctx) return;
+  try {
+    const notas = [
+      [523.25, 0], [659.25, 0.17], [783.99, 0.34], [1046.5, 0.51],
+      [783.99, 0.8], [1046.5, 0.97], [1318.51, 1.14],
+      [1046.5, 1.55], [1318.51, 1.55], [1567.98, 1.55],
+    ];
+    notas.forEach(([frequencia, atraso], i) => {
       const osc = ctx.createOscillator();
       const ganho = ctx.createGain();
-      osc.frequency.value = 880;
+      const duracao = i >= 7 ? 0.8 : 0.3;
+      osc.type = 'triangle';
+      osc.frequency.value = frequencia;
       ganho.gain.setValueAtTime(0.0001, ctx.currentTime + atraso);
-      ganho.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + atraso + 0.02);
-      ganho.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + atraso + 0.2);
+      ganho.gain.exponentialRampToValueAtTime(i >= 7 ? 0.1 : 0.22, ctx.currentTime + atraso + 0.02);
+      ganho.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + atraso + duracao);
       osc.connect(ganho).connect(ctx.destination);
       osc.start(ctx.currentTime + atraso);
-      osc.stop(ctx.currentTime + atraso + 0.22);
+      osc.stop(ctx.currentTime + atraso + duracao + 0.02);
     });
-    setTimeout(() => ctx.close().catch(() => undefined), 800);
   } catch {
     /* som é opcional */
   }
@@ -197,16 +210,6 @@ function notificar(titulo: string, corpo: string) {
   }
 }
 
-function pedirNotificacao() {
-  try {
-    if ('Notification' in window && Notification.permission === 'default') {
-      void Notification.requestPermission();
-    }
-  } catch {
-    /* ignore */
-  }
-}
-
 /* ============================== HOOK ============================== */
 
 export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
@@ -216,6 +219,56 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
   const [dia, setDia] = useState<Dia>(inicial.dia);
   const [agora, setAgora] = useState(() => Date.now());
   const [aviso, setAviso] = useState('');
+  const [avisoPermissoes, setAvisoPermissoes] = useState('');
+  const audioRef = useRef<AudioContext | null>(null);
+
+  const prepararSom = useCallback(() => {
+    const ctx = audioRef.current ?? criarContextoAudio();
+    audioRef.current = ctx;
+    if (ctx?.state === 'suspended') void ctx.resume().catch(() => undefined);
+  }, []);
+
+  const ativarAlertas = useCallback(async () => {
+    const ctx = audioRef.current ?? criarContextoAudio();
+    audioRef.current = ctx;
+    setConfig((atual) => ({ ...atual, som: true }));
+    // Ambas as solicitações começam diretamente no clique do usuário.
+    let audio: Promise<void>;
+    let notificacao: Promise<NotificationPermission | 'indisponivel'>;
+    try {
+      audio = ctx?.state === 'suspended' ? ctx.resume() : Promise.resolve();
+    } catch {
+      audio = Promise.reject();
+    }
+    try {
+      notificacao = 'Notification' in window
+        ? Notification.permission === 'default'
+          ? Notification.requestPermission()
+          : Promise.resolve(Notification.permission)
+        : Promise.resolve('indisponivel');
+    } catch {
+      notificacao = Promise.resolve('indisponivel');
+    }
+    const [resultadoAudio, resultadoNotificacao] = await Promise.allSettled([audio, notificacao]);
+    const somAtivo = !!ctx && resultadoAudio.status === 'fulfilled' && ctx.state === 'running';
+    if (somAtivo) tocarSom(ctx);
+    const permissao = resultadoNotificacao.status === 'fulfilled' ? resultadoNotificacao.value : 'indisponivel';
+    const mensagemSom = somAtivo ? 'Som ativado. Você ouviu uma amostra.' : 'Não foi possível ativar o som neste navegador.';
+    const mensagemNotificacao = permissao === 'granted'
+      ? 'Notificações permitidas.'
+      : permissao === 'denied'
+        ? 'Notificações bloqueadas. Altere a permissão nas configurações do navegador.'
+        : permissao === 'default'
+          ? 'Permissão para notificações ainda não concedida.'
+          : 'Notificações indisponíveis neste navegador.';
+    setAvisoPermissoes(`${mensagemSom} ${mensagemNotificacao}`);
+  }, []);
+
+  useEffect(() => () => {
+    const ctx = audioRef.current;
+    audioRef.current = null;
+    if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => undefined);
+  }, []);
 
   // Mantém os callbacks sempre atualizados (sem recriar handlers)
   const callbacksRef = useRef(callbacks);
@@ -300,7 +353,10 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
       : 'Pausa concluída. Hora de focar.';
     setAviso(msg);
     notificar('CtOperacional · Pomodoro', msg);
-    if (config.som) tocarSom();
+    if (config.som) {
+      audioRef.current ??= criarContextoAudio();
+      tocarSom(audioRef.current);
+    }
   }, [estado, config, emitirEvento]);
 
   useEffect(() => {
@@ -323,7 +379,7 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
   const iniciar = useCallback((contexto?: ContextoTarefa) => {
     if (rodando) return;
     if (contexto) contextoRef.current = contexto;
-    pedirNotificacao();
+    if (config.som) prepararSom();
     const t = Date.now();
     setAgora(t);
 
@@ -349,7 +405,7 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
         ? e
         : { ...e, endsAt: t + (e.restanteMs > 0 ? e.restanteMs : duracaoMs(e.modo, config)) }
     );
-  }, [rodando, estado.modo, estado.ciclo, totalMs, restanteMs, config, emitirEvento]);
+  }, [rodando, estado.modo, estado.ciclo, totalMs, restanteMs, config, emitirEvento, prepararSom]);
 
   const pausar = useCallback((contexto?: ContextoTarefa) => {
     if (!rodando) return;
@@ -446,7 +502,7 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
   const focarAgora = useCallback((contexto?: ContextoTarefa) => {
     if (rodando) return;
     if (contexto) contextoRef.current = contexto;
-    pedirNotificacao();
+    if (config.som) prepararSom();
     const t = Date.now();
     setAgora(t);
 
@@ -479,10 +535,11 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
       restanteMs: continuar ? e.restanteMs : totalFoco,
       endsAt: t + (continuar ? e.restanteMs : totalFoco),
     }));
-  }, [rodando, estado.modo, estado.ciclo, estado.restanteMs, config, emitirEvento]);
+  }, [rodando, estado.modo, estado.ciclo, estado.restanteMs, config, emitirEvento, prepararSom]);
 
   const atualizarConfig = useCallback(
     (parcial: Partial<Config>) => {
+      if (parcial.som === true) prepararSom();
       const nova = { ...config, ...parcial };
       setConfig(nova);
       setEstado((e) =>
@@ -491,7 +548,7 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
           : { ...e, ciclo: Math.min(e.ciclo, nova.ciclos) }
       );
     },
-    [config]
+    [config, prepararSom]
   );
 
   const zerarDia = useCallback(() => {
@@ -503,6 +560,8 @@ export function usePomodoro(callbacks: CallbacksPomodoro = {}) {
     estado,
     dia,
     aviso,
+    avisoPermissoes,
+    ativarAlertas,
     rodando,
     ativo,
     totalMs,
