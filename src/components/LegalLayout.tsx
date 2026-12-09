@@ -189,7 +189,7 @@ export default function LegalLayout({
             <nav className="legal-footer-links" aria-label="Documentos legais">
               <Link to="/termos">Termos de Uso</Link>
               <Link to="/privacidade">Política de Privacidade</Link>
-              <a href="mailto:contato@ctoperacional.app">Contato</a>
+              <a href="mailto:alvarovelameprofissional@gmail.com">Contato</a>
             </nav>
           </div>
         </footer>

@@ -1,292 +1,66 @@
-import { Link } from 'react-router-dom';
 import LegalLayout, { type SecaoLegal } from '../../components/LegalLayout';
 
 const SECOES: SecaoLegal[] = [
   {
-    id: 'introducao',
-    titulo: 'Introdução',
-    conteudo: (
-      <>
-        <p>
-          Sua privacidade é levada a sério no <strong>CtOperacional</strong>. Esta
-          Política explica, de forma clara, quais dados coletamos, por que
-          coletamos e como você pode exercer seus direitos.
-        </p>
-        <p>
-          Atuamos em conformidade com a <strong>Lei Geral de Proteção de Dados
-          (LGPD — Lei 13.709/2018)</strong> e demais normas aplicáveis.
-        </p>
-      </>
-    ),
+    id: 'introducao', titulo: 'Introdução', conteudo: <>
+      <p>Esta política explica o tratamento de dados pessoais no <strong>CtOperacional</strong> e como entrar em contato sobre seus direitos previstos na Lei Geral de Proteção de Dados (LGPD).</p>
+    </>,
   },
   {
-    id: 'dados',
-    titulo: 'Quais dados coletamos',
-    conteudo: (
-      <>
-        <h3>Dados fornecidos por você</h3>
-        <ul>
-          <li>
-            <strong>Cadastro:</strong> nome, e-mail e senha (armazenada em hash).
-          </li>
-          <li>
-            <strong>Operacionais:</strong> tarefas, quadros, colunas, prioridades,
-            descrições e demais informações que você insere na plataforma.
-          </li>
-          <li>
-            <strong>Comunicações:</strong> mensagens enviadas ao suporte.
-          </li>
-        </ul>
-
-        <h3>Dados coletados automaticamente</h3>
-        <ul>
-          <li>
-            <strong>Uso:</strong> páginas visitadas, ações realizadas e
-            preferências (ex.: tema claro/escuro).
-          </li>
-          <li>
-            <strong>Técnicos:</strong> endereço IP, tipo de navegador, sistema
-            operacional e identificadores de dispositivo.
-          </li>
-          <li>
-            <strong>Cookies:</strong> estritamente necessários para autenticação
-            e funcionamento do serviço.
-          </li>
-        </ul>
-      </>
-    ),
+    id: 'dados', titulo: 'Dados utilizados', conteudo: <>
+      <p>O cadastro solicita nome, e-mail e senha. A plataforma também processa as tarefas e informações inseridas por você, como descrição, prioridade e prazo, além de dados de uso do temporizador. Ao entrar em contato, você fornece o conteúdo da mensagem e seu endereço de e-mail.</p>
+      <p>O navegador e os serviços necessários à operação podem processar dados técnicos, como endereço IP e informações da conexão. Evite inserir dados pessoais sensíveis ou informações de terceiros sem necessidade e sem autorização ou outra base legal adequada.</p>
+    </>,
   },
   {
-    id: 'finalidades',
-    titulo: 'Como usamos seus dados',
-    conteudo: (
-      <>
-        <p>Utilizamos seus dados exclusivamente para:</p>
-        <ul>
-          <li>Fornecer e manter a plataforma funcionando corretamente.</li>
-          <li>Autenticar seu acesso e proteger sua conta.</li>
-          <li>Gerar relatórios e dashboards solicitados por você.</li>
-          <li>Enviar comunicações operacionais (confirmação de e-mail, avisos de segurança).</li>
-          <li>Melhorar continuamente a experiência do produto.</li>
-          <li>Cumprir obrigações legais e regulatórias.</li>
-        </ul>
-        <div className="legal-callout">
-          <span className="legal-callout-icon" aria-hidden="true">✓</span>
-          <p>
-            <strong>Nós não vendemos seus dados.</strong> Suas tarefas e o
-            conteúdo dos seus quadros nunca são comercializados ou compartilhados
-            com terceiros para fins publicitários.
-          </p>
-        </div>
-      </>
-    ),
+    id: 'finalidades', titulo: 'Como os dados são usados', conteudo: <>
+      <p>Os dados são utilizados para criar e autenticar a conta, disponibilizar tarefas e relatórios, permitir o uso do temporizador, atender solicitações e manter a segurança e o funcionamento do serviço. O e-mail também pode ser usado para confirmação da conta e recuperação de senha.</p>
+    </>,
   },
   {
-    id: 'base-legal',
-    titulo: 'Base legal (LGPD)',
-    conteudo: (
-      <>
-        <p>Tratamos dados pessoais com base nas seguintes hipóteses legais:</p>
-        <ul>
-          <li>
-            <strong>Execução de contrato:</strong> para fornecer o serviço
-            contratado.
-          </li>
-          <li>
-            <strong>Consentimento:</strong> para comunicações de marketing
-            (revogável a qualquer momento).
-          </li>
-          <li>
-            <strong>Legítimo interesse:</strong> para segurança, prevenção de
-            fraudes e melhoria do serviço.
-          </li>
-          <li>
-            <strong>Obrigação legal:</strong> quando exigido por lei ou
-            autoridade competente.
-          </li>
-        </ul>
-      </>
-    ),
+    id: 'base-legal', titulo: 'Bases legais', conteudo: <>
+      <p>Conforme a finalidade e as circunstâncias, o tratamento pode se apoiar na execução de contrato ou de procedimentos preliminares, no cumprimento de obrigação legal, no legítimo interesse ou em outra hipótese prevista na LGPD. Quando o consentimento for necessário, ele poderá ser revogado.</p>
+    </>,
   },
   {
-    id: 'compartilhamento',
-    titulo: 'Compartilhamento de dados',
-    conteudo: (
-      <>
-        <p>
-          Compartilhamos dados apenas com prestadores de serviço essenciais à
-          operação, sempre sob contrato de confidencialidade:
-        </p>
-        <ul>
-          <li>
-            <strong>Infraestrutura em nuvem:</strong> hospedagem segura dos
-            servidores.
-          </li>
-          <li>
-            <strong>Envio de e-mails:</strong> para comunicações transacionais
-            (confirmação de conta, recuperação de senha).
-          </li>
-          <li>
-            <strong>Meios de pagamento:</strong> para processar assinaturas
-            (quando aplicável).
-          </li>
-        </ul>
-        <p>
-          Não compartilhamos dados com terceiros para fins comerciais próprios
-          deles.
-        </p>
-      </>
-    ),
+    id: 'armazenamento-local', titulo: 'Armazenamento no navegador', conteudo: <>
+      <p>O aplicativo usa o armazenamento local do navegador para guardar informações de sessão, dados do usuário, preferências de tema, tarefas em cache e informações do Pomodoro. Esses dados podem permanecer no dispositivo; limpe os dados do site nas configurações do navegador quando necessário. Isso pode encerrar a sessão e apagar preferências locais.</p>
+      <p>O frontend não demonstra o uso de cookies para autenticação. Outros serviços utilizados na operação podem empregar tecnologias próprias.</p>
+    </>,
   },
   {
-    id: 'cookies',
-    titulo: 'Cookies e tecnologias similares',
-    conteudo: (
-      <>
-        <p>Utilizamos dois tipos de cookies:</p>
-        <ul>
-          <li>
-            <strong>Essenciais:</strong> necessários para login e segurança.
-            Não podem ser desativados sem quebrar a plataforma.
-          </li>
-          <li>
-            <strong>Preferências:</strong> memorizam suas escolhas (tema,
-            idioma).
-          </li>
-        </ul>
-        <p>
-          Você pode gerenciar cookies nas configurações do navegador. A
-          desativação dos essenciais impedirá o uso da conta.
-        </p>
-      </>
-    ),
+    id: 'compartilhamento', titulo: 'Compartilhamento e infraestrutura', conteudo: <>
+      <p>Para operar a plataforma, os dados informados são enviados à API configurada. Serviços de hospedagem, infraestrutura e envio de e-mails podem processar dados na medida necessária à prestação do serviço. Dados também podem ser fornecidos quando houver obrigação legal ou determinação de autoridade competente.</p>
+      <p>Informações sobre os prestadores utilizados e eventual transferência internacional podem ser solicitadas pelo contato abaixo.</p>
+    </>,
   },
   {
-    id: 'seguranca',
-    titulo: 'Armazenamento e segurança',
-    conteudo: (
-      <>
-        <p>
-          Adotamos medidas técnicas e organizacionais para proteger seus dados:
-        </p>
-        <ul>
-          <li>Senhas armazenadas com algoritmos de hash robustos.</li>
-          <li>Comunicações criptografadas via HTTPS/TLS.</li>
-          <li>Backups periódicos e testes de restauração.</li>
-          <li>Acesso restrito a colaboradores autorizados.</li>
-          <li>Monitoramento contínuo de segurança.</li>
-        </ul>
-        <p>
-          Apesar disso, nenhum sistema é 100% imune. Em caso de incidente que
-          afete seus dados, notificaremos você e as autoridades competentes nos
-          prazos legais.
-        </p>
-      </>
-    ),
+    id: 'seguranca', titulo: 'Segurança', conteudo: <>
+      <p>O acesso à conta utiliza credenciais e uma sessão autenticada. A API armazena a senha como hash e verifica se a conta está ativa nas requisições autenticadas. Proteja sua senha e o dispositivo usado para acessar a plataforma. Nenhum sistema é totalmente livre de riscos; incidentes serão tratados conforme a legislação aplicável.</p>
+    </>,
   },
   {
-    id: 'direitos',
-    titulo: 'Seus direitos (LGPD)',
-    conteudo: (
-      <>
-        <p>Você tem direito a:</p>
-        <ul>
-          <li>Confirmar a existência de tratamento de seus dados.</li>
-          <li>Acessar seus dados a qualquer momento.</li>
-          <li>Corrigir dados incompletos, inexatos ou desatualizados.</li>
-          <li>Solicitar anonimização, bloqueio ou eliminação.</li>
-          <li>Portar seus dados para outro fornecedor (exportação em JSON).</li>
-          <li>Revogar consentimento e solicitar exclusão da conta.</li>
-          <li>Obter informações sobre compartilhamentos realizados.</li>
-        </ul>
-        <p>
-          Você pode exercer a maioria desses direitos diretamente no painel de
-          configurações. Para os demais, entre em contato pelo e-mail abaixo.
-        </p>
-      </>
-    ),
+    id: 'direitos', titulo: 'Seus direitos', conteudo: <>
+      <p>Nos termos da LGPD, você pode solicitar confirmação e acesso aos dados, correção, anonimização, bloqueio ou eliminação quando aplicável, informações sobre compartilhamento, portabilidade e revogação de consentimento, entre outros direitos previstos em lei.</p>
+      <p>Envie sua solicitação ao e-mail abaixo. Poderemos pedir informações para confirmar sua identidade. As solicitações serão tratadas conforme os prazos e condições legais. Você também pode apresentar petição à Autoridade Nacional de Proteção de Dados (ANPD), nos termos aplicáveis.</p>
+    </>,
   },
   {
-    id: 'retencao',
-    titulo: 'Retenção de dados',
-    conteudo: (
-      <>
-        <p>
-          Mantemos seus dados enquanto sua conta estiver ativa. Após a exclusão
-          da conta:
-        </p>
-        <ul>
-          <li>Dados pessoais são removidos em até 30 dias.</li>
-          <li>
-            Alguns registros podem ser mantidos por prazos legais específicos
-            (ex.: fiscais, regulatórios).
-          </li>
-          <li>
-            Backups são sobrescritos periodicamente em até 90 dias.
-          </li>
-        </ul>
-      </>
-    ),
+    id: 'retencao', titulo: 'Retenção e exclusão', conteudo: <>
+      <p>Você pode excluir a conta nas configurações, mediante confirmação da senha, ou solicitar atendimento pelo contato abaixo. Ao confirmar a exclusão nas configurações, a conta, suas tarefas e os eventos de Pomodoro são removidos do banco de dados da plataforma, e a sessão é encerrada.</p>
+      <p>O aplicativo limpa a sessão e o cache de tarefas da conta no navegador utilizado para a exclusão. Cópias exportadas, dados em outros dispositivos e eventuais cópias mantidas em outros sistemas exigem tratamento separado; a retenção, quando aplicável, está sujeita à legislação.</p>
+    </>,
   },
   {
-    id: 'transferencia',
-    titulo: 'Transferência internacional',
-    conteudo: (
-      <>
-        <p>
-          Nossos servidores podem estar localizados no Brasil ou em países que
-          ofereçam nível adequado de proteção de dados, conforme decisões da
-          ANPD.
-        </p>
-        <p>
-          Quando necessário transferir dados internacionalmente, garantimos
-          cláusulas contratuais apropriadas para assegurar a mesma proteção
-          prevista pela LGPD.
-        </p>
-      </>
-    ),
+    id: 'alteracoes-politica', titulo: 'Alterações desta política', conteudo: <>
+      <p>Esta política pode ser atualizada. A data no início da página indica sua última revisão; alterações serão tratadas conforme a legislação aplicável.</p>
+    </>,
   },
   {
-    id: 'alteracoes-politica',
-    titulo: 'Alterações desta política',
-    conteudo: (
-      <>
-        <p>
-          Esta Política pode ser atualizada para refletir mudanças legais ou
-          operacionais. A data de revisão no topo sempre indicará a versão mais
-          recente.
-        </p>
-        <p>
-          Alterações materiais serão comunicadas por e-mail ou aviso na
-          plataforma com antecedência razoável.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'dpo',
-    titulo: 'Encarregado de Dados (DPO)',
-    conteudo: (
-      <>
-        <p>
-          Nosso Encarregado de Proteção de Dados está à disposição para receber
-          comunicações da ANPD e esclarecer dúvidas de titulares.
-        </p>
-        <div className="legal-contato-box">
-          <h3>Fale com o DPO</h3>
-          <p>
-            <strong>E-mail:</strong>{' '}
-            <a href="mailto:dpo@ctoperacional.app">dpo@ctoperacional.app</a>
-            <br />
-            <strong>Assunto sugerido:</strong> &quot;LGPD — [seu pedido]&quot;
-            <br />
-            <strong>Prazo de resposta:</strong> até 15 dias corridos
-            <br />
-            <strong>Site:</strong> <Link to="/">ctoperacional.vercel.app</Link>
-          </p>
-        </div>
-      </>
-    ),
+    id: 'contato', titulo: 'Contato sobre dados pessoais', conteudo: <>
+      <p>Para dúvidas ou solicitações sobre privacidade e dados pessoais, escreva para:</p>
+      <div className="legal-contato-box"><h3>Contato</h3><p><a href="mailto:alvarovelameprofissional@gmail.com">alvarovelameprofissional@gmail.com</a></p></div>
+    </>,
   },
 ];
 
@@ -295,9 +69,9 @@ export default function Privacidade() {
     <LegalLayout
       tipo="privacidade"
       titulo="Política de Privacidade"
-      subtitulo="Transparência total sobre como coletamos, usamos e protegemos seus dados. Em conformidade com a LGPD."
-      atualizadoEm="1 de outubro de 2026"
-      versao="2.1"
+      subtitulo="Saiba como seus dados são utilizados e como exercer seus direitos."
+      atualizadoEm="9 de dezembro de 2026"
+      versao="2.3"
       secoes={SECOES}
       voltarPara={{ rota: '/signup', texto: 'Voltar ao cadastro' }}
     />

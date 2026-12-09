@@ -1630,7 +1630,7 @@ function DashboardConteudo() {
           <Modal rotulo="Excluir conta" onFechar={() => setModalExcluirAberto(false)} bloquear={excluindo}>
             <div className="dash-modal-icon" aria-hidden="true">⚠️</div>
             <h2 className="dash-modal-title is-danger">Excluir conta permanentemente?</h2>
-            <p className="dash-modal-desc">Esta ação é <strong>irreversível</strong>. Digite sua senha para confirmar.</p>
+            <p className="dash-modal-desc">Sua conta, tarefas e registros de Pomodoro serão excluídos. Esta ação é <strong>irreversível</strong>. Digite sua senha para confirmar.</p>
             <label htmlFor="senha-excluir" className="dash-modal-label">Senha atual</label>
             <input
               id="senha-excluir"

@@ -57,11 +57,6 @@ export const authService = {
     return data;
   },
 
-  /**
-   * ⚠️ Mudou de DELETE com body para POST.
-   * Backend deve expor: POST /api/usuarios/me/excluir
-   * (ou aceitar via query string: DELETE /api/usuarios/me?senha=...)
-   */
   async excluirConta(dados: ExcluirContaRequest): Promise<MensagemResponse> {
     const { data } = await http.post<MensagemResponse>(
       '/api/usuarios/me/excluir',

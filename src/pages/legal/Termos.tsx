@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import LegalLayout, { type SecaoLegal } from '../../components/LegalLayout';
 
 const SECOES: SecaoLegal[] = [
@@ -27,16 +26,13 @@ const SECOES: SecaoLegal[] = [
       <>
         <p>
           O CtOperacional é uma plataforma web de controle operacional e gestão
-          de tarefas no modelo Kanban, que permite criar quadros, organizar
-          colunas, mover cards, definir prioridades e acompanhar o fluxo de
-          trabalho da equipe em tempo real.
+          de tarefas no modelo Kanban, que permite organizar tarefas em colunas, definir prioridades e prazos, acompanhar
+          relatórios e utilizar um temporizador Pomodoro.
         </p>
         <p>
           O serviço é fornecido no modelo <em>Software as a Service (SaaS)</em>,
           com atualizações contínuas e evolução funcional. Podemos adicionar,
-          modificar ou descontinuar recursos, sempre comunicando com
-          antecedência razoável quando a mudança impactar materialmente sua
-          operação.
+          modificar ou descontinuar recursos, observadas as obrigações legais aplicáveis.
         </p>
       </>
     ),
@@ -60,8 +56,7 @@ const SECOES: SecaoLegal[] = [
             não autorizados.
           </li>
           <li>
-            Contas são pessoais e intransferíveis, salvo plano corporativo que
-            expressamente permita múltiplos usuários.
+            Utilize sua conta de forma pessoal e mantenha seus dados atualizados.
           </li>
           <li>
             Em caso de uso indevido ou suspeita de acesso não autorizado,
@@ -124,46 +119,20 @@ const SECOES: SecaoLegal[] = [
     ),
   },
   {
-    id: 'planos',
-    titulo: 'Planos e pagamentos',
-    conteudo: (
-      <>
-        <p>
-          O CtOperacional oferece plano gratuito com limite de uso e planos pagos
-          com funcionalidades adicionais. Valores, ciclos de cobrança e limites
-          são descritos na página de preços.
-        </p>
-        <ul>
-          <li>
-            Assinaturas são renovadas automaticamente até que você solicite o
-            cancelamento.
-          </li>
-          <li>
-            O cancelamento interrompe a cobrança futura, mas não gera reembolso
-            proporcional ao período já utilizado, salvo disposição legal em
-            contrário.
-          </li>
-          <li>
-            Reajustes de preço serão comunicados com pelo menos 30 dias de
-            antecedência.
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
     id: 'cancelamento',
     titulo: 'Cancelamento e exclusão',
     conteudo: (
       <>
         <p>
-          Você pode cancelar sua conta a qualquer momento, diretamente no painel
-          de configurações, sem burocracia ou multa.
+          Você pode solicitar a exclusão da conta nas configurações, mediante
+          confirmação de sua senha, ou entrar em contato pelo e-mail informado abaixo.
         </p>
         <p>
-          Ao excluir sua conta, todos os quadros, tarefas e registros vinculados
-          serão permanentemente removidos de nossos servidores em até 30 dias,
-          ressalvadas obrigações legais de retenção.
+          Ao confirmar, a conta, as tarefas e os eventos de Pomodoro associados
+          são excluídos do banco de dados da plataforma, e a sessão é encerrada.
+          Essa ação é irreversível. Cópias exportadas e dados em outros
+          dispositivos devem ser gerenciados pelo próprio usuário. A retenção
+          em outros sistemas, quando aplicável, está sujeita à legislação.
         </p>
       </>
     ),
@@ -179,13 +148,9 @@ const SECOES: SecaoLegal[] = [
           garantimos operação ininterrupta ou livre de erros.
         </p>
         <p>
-          Não nos responsabilizamos por decisões operacionais, perdas indiretas,
-          lucros cessantes ou danos decorrentes do uso ou da impossibilidade de
-          uso do serviço.
-        </p>
-        <p>
-          Nossa responsabilidade total, em qualquer hipótese, limita-se ao valor
-          efetivamente pago por você nos 12 meses anteriores ao evento.
+          Você é responsável por manter cópias dos seus dados e avaliar as
+          decisões tomadas com auxílio da plataforma. Nada nestes termos afasta
+          direitos garantidos pela legislação aplicável.
         </p>
       </>
     ),
@@ -200,9 +165,8 @@ const SECOES: SecaoLegal[] = [
           mudanças legais, técnicas ou operacionais.
         </p>
         <p>
-          Alterações materiais serão comunicadas por e-mail ou aviso destacado
-          na plataforma com pelo menos 15 dias de antecedência. O uso contínuo
-          após a vigência implica aceitação das novas condições.
+          A versão atualizada ficará disponível nesta página, observadas as
+          exigências de comunicação e os direitos previstos em lei.
         </p>
       </>
     ),
@@ -229,22 +193,10 @@ const SECOES: SecaoLegal[] = [
     titulo: 'Contato',
     conteudo: (
       <>
-        <p>
-          Dúvidas sobre estes Termos podem ser encaminhadas para os canais
-          abaixo:
-        </p>
+        <p>Dúvidas sobre estes Termos podem ser enviadas por e-mail:</p>
         <div className="legal-contato-box">
           <h3>Fale com a gente</h3>
-          <p>
-            <strong>E-mail:</strong>{' '}
-            <a href="mailto:juridico@ctoperacional.app">juridico@ctoperacional.app</a>
-            <br />
-            <strong>Suporte:</strong>{' '}
-            <a href="mailto:contato@ctoperacional.app">contato@ctoperacional.app</a>
-            <br />
-            <strong>Site:</strong>{' '}
-            <Link to="/">ctoperacional.vercel.app</Link>
-          </p>
+          <p><a href="mailto:alvarovelameprofissional@gmail.com">alvarovelameprofissional@gmail.com</a></p>
         </div>
       </>
     ),
@@ -257,8 +209,8 @@ export default function Termos() {
       tipo="termos"
       titulo="Termos de Uso"
       subtitulo="As regras que regem o uso da plataforma CtOperacional. Escritas de forma clara, sem letras miúdas."
-      atualizadoEm="1 de outubro de 2026"
-      versao="2.1"
+      atualizadoEm="9 de dezembro de 2026"
+      versao="2.3"
       secoes={SECOES}
       voltarPara={{ rota: '/signup', texto: 'Voltar ao cadastro' }}
     />

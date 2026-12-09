@@ -80,7 +80,7 @@ O CtOperacional reúne tarefas em um quadro com quatro colunas. Cada tarefa pode
 
 ### Documentos legais
 
-- 📄 **Termos de Uso** — 11 seções
+- 📄 **Termos de Uso** — informações sobre o uso da plataforma
 - 🔐 **Política de Privacidade** — informações sobre tratamento de dados e direitos dos usuários
 - 📑 **Índice lateral fixo** com seção ativa detectada via `IntersectionObserver`
 - 📊 **Barra de progresso de leitura** no topo
@@ -168,7 +168,7 @@ O arquivo `.env` é ignorado pelo Git. Defina `VITE_API_URL` com a URL base da A
 | `npm run test:watch` | Reexecuta testes durante a edição |
 | `npm run test:coverage` | Gera a cobertura V8 em `coverage/index.html` |
 
-Os testes usam respostas simuladas e cobrem autenticação, formulários, tarefas, cache, Pomodoro e interações da página inicial. Na última execução, foram aprovados 40 testes, com 47,26% de cobertura de linhas; o dashboard e as páginas legais ainda não têm cobertura direta. A suíte em jsdom não valida layout, navegadores reais nem integração com a API implantada. Consulte [TESTES.md](./TESTES.md) e `coverage/index.html` após executar a cobertura.
+Os testes usam respostas simuladas e cobrem autenticação, exclusão de conta, formulários, tarefas, cache, Pomodoro e interações da página inicial. Os testes de autenticação ficam em `tests/auth/`, os de tarefas em `tests/tarefas/` e os demais em `tests/`. Use `npm run test:coverage` para gerar `coverage/index.html`.
 
 ---
 
@@ -201,7 +201,7 @@ O provider de tarefas usa atualização otimista para movimentação, exclusão 
 1. Aplica a mudança localmente (UI responde na hora).
 2. Chama a API em background.
 3. Se falhar, reverte o estado e mostra um toast de erro.
-4. O cache em `localStorage` mantém a última lista de tarefas por conta para leitura quando o carregamento falha. Não há fila de alterações offline.
+4. O cache em `localStorage` mantém a última lista de tarefas por conta para leitura quando o carregamento falha.
 
 ### Persistência
 
@@ -308,35 +308,6 @@ O projeto inclui um `vercel.json` que configura **SPA rewrites** para o React Ro
 
 ---
 
-## 🗺 Roadmap
-
-### Concluído ✅
-
-- [x] Autenticação (login, cadastro e confirmação de e-mail)
-- [x] Dashboard com 4 abas (Quadro, Lista, Relatórios, Configurações)
-- [x] Kanban com drag & drop e criação inline
-- [x] Filtros por busca, status e prioridade
-- [x] Tema claro / escuro (persistente + detecção do SO)
-- [x] Command palette com atalhos
-- [x] Pomodoro integrado às tarefas
-- [x] Exportação / importação JSON
-- [x] Páginas legais (Termos + Privacidade LGPD)
-- [x] Exclusão de conta com confirmação por senha
-- [x] Integração do Tailwind CSS e suíte automatizada com Vitest
-
-### Em planejamento 📋
-
-- [ ] Subtarefas e checklist dentro do card
-- [ ] Múltiplos quadros / workspaces
-- [ ] Atribuição de responsáveis e avatares
-- [ ] Gráficos históricos (throughput, lead time)
-- [ ] Relatórios em PDF
-- [ ] PWA com modo offline completo
-- [ ] Integração com webhooks / Slack / Discord
-- [ ] App mobile (React Native)
-
----
-
 ## 🤝 Contribuição
 
 Contribuições são bem-vindas! Por favor:
@@ -373,9 +344,8 @@ Contribuições são bem-vindas! Por favor:
 | Canal | |
 |---|---|
 | 🌐 **Site** | [controle-operacional.vercel.app](https://controle-operacional.vercel.app) |
-| 📧 **Suporte** | contato@ctoperacional.app |
-| ⚖️ **Jurídico** | juridico@ctoperacional.app |
-| 🔒 **DPO (LGPD)** | dpo@ctoperacional.app |
+| 📧 **Suporte** | alvarovelameprofissional@gmail.com |
+
 
 ---
 
